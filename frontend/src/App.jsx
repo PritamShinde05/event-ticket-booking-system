@@ -1,16 +1,45 @@
-function App() {
+import { useState } from 'react';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import Navbar from './components/Navbar';
+import AuthModal from './components/AuthModal';
+import EventsDashboard from './components/EventsDashboard';
+import MyBookingsPage from './components/MyBookingsPage';
+import AdminPanel from './components/AdminPanel';
+
+function MainContent() {
+  const { isAuthenticated, isAdmin } = useAuth();
+  const [activeTab, setActiveTab] = useState('events');
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-      <div className="max-w-md w-full bg-white rounded-xl shadow-sm border border-slate-200 p-8 text-center">
-        <h1 className="text-2xl font-bold text-slate-900">
-          Event Ticket Booking System
-        </h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Frontend scaffold ready with React & Tailwind CSS.
-        </p>
-      </div>
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+      <Navbar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        onOpenAuth={() => setAuthModalOpen(true)}
+      />
+
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {activeTab === 'events' && (
+          <EventsDashboard onRequireAuth={() => setAuthModalOpen(true)} />
+        )}
+        {activeTab === 'bookings' && isAuthenticated && <MyBookingsPage />}
+        {activeTab === 'admin' && isAdmin && <AdminPanel />}
+      </main>
+
+      <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+        TicketPulse • Event Ticket Booking System
+      </footer>
+
+      <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
     </div>
-  )
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <AuthProvider>
+      <MainContent />
+    </AuthProvider>
+  );
+}
