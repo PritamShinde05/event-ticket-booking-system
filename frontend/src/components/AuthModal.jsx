@@ -114,13 +114,6 @@ export default function AuthModal({ isOpen, onClose }) {
             />
           </div>
 
-          {mode === 'login' && (
-            <p className="text-xs text-slate-500 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-              Demo Admin: <span className="font-mono font-medium">admin@eventbooking.com</span> /{' '}
-              <span className="font-mono font-medium">Admin@123</span>
-            </p>
-          )}
-
           <div className="flex items-center justify-end gap-3 pt-2">
             <button
               type="button"
