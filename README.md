@@ -38,7 +38,7 @@ A full-stack **Event Ticket Booking System** built with **Java 21, Spring Boot 3
 event-ticket-booking-system/
 ├── backend/                  # Spring Boot REST API & JUnit 5 TDD test suite
 │   ├── src/main/java/com/incubyte/eventbooking/
-│   │   ├── config/           # SecurityConfig, ClockConfig, AdminDataSeeder
+│   │   ├── config/           # SecurityConfig, ClockConfig
 │   │   ├── controller/       # AuthController, EventController, BookingController
 │   │   ├── dto/              # Request/Response Java records with validation
 │   │   ├── entity/           # User, Event, Booking, Role, BookingStatus
@@ -103,13 +103,6 @@ The Spring Boot backend will start at:
 ```text
 http://localhost:8080
 ```
-
-On first startup, `AdminDataSeeder` automatically provisions a default Admin account:
-
-| Field | Value |
-|---|---|
-| Admin Email | `admin@eventbooking.com` |
-| Admin Password | `Admin@123` |
 
 ### 3. Run the Frontend
 
@@ -268,6 +261,7 @@ Final implementation decisions and verification were based on actual application
 #### 4. Detailed Prompt Log
 
 See [`prompts/ai-prompts-log.md`](prompts/ai-prompts-log.md) for the chronological record of prompts, architectural decisions, and verification steps.
+
 ---
 
 ## Development Approach
